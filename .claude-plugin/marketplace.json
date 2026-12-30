@@ -1,0 +1,12 @@
+{
+  "name": "weblapp",
+  "description": "The plugin of weblapp, for people who work with Claude over many conversations.",
+  "owner": { "name": "weblapp" },
+  "plugins": [
+    {
+      "name": "weblapp",
+      "source": "./plugin",
+      "description": "How a weblapp desk and a git repository go together. Needs the weblapp connector."
+    }
+  ]
+}

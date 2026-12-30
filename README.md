@@ -1,0 +1,51 @@
+# weblapp for Claude
+
+**What you need first.** This plugin does nothing by itself. It needs
+
+1. the **weblapp connector** in your Claude,
+2. a **personal key** for it, which you make on weblapp's own page,
+3. and an account there. **Sign-up is by invitation today.** Without one you can read this, but not use it yet.
+
+weblapp keeps what you work on with Claude over many conversations: ventures, desks where a line of work goes on, jobs,
+decisions, notes and a library. The connector is enough for all of that. This plugin adds one short skill for people who
+work in git repositories.
+
+## What the skill does
+
+| When | What Claude then does |
+| --- | --- |
+| You wrap up on a branch that is not the desk's, as in a worktree | It writes what was done into the job, which stays open until the branch is merged, and leaves the desk on its own branch |
+| You wrap up in a repository that keeps its open work its own way | It uses that way, and leaves weblapp out, unless you name it or a desk |
+| You say that a branch was merged | It sets the job of that branch to done. For the desk's own branch it asks where the desk goes on, or whether it closes |
+
+It has no hooks, no commands and no programs, and it holds no key. What Claude writes goes through your own connector.
+
+## Set it up
+
+1. Add the connector in Claude, with your key. Whoever invites you names the page where you make the key; it shows the
+   address and each step.
+2. Ask Claude to open a venture in weblapp. It comes with one desk; give it a name you will say often. Open it once from
+   your main line (`main`), not from a worktree: a new desk takes the branch it is first opened on.
+3. Add the plugin. In Claude Code:
+
+   ```
+   /plugin marketplace add weblapp/claude-plugin
+   /plugin install weblapp@weblapp
+   ```
+
+4. Put one line into the guide of your repository, its `CLAUDE.md`, with the name of your own desk:
+
+   ```
+   Open work here is kept in weblapp; the main line's desk is Booking.
+   ```
+
+The line is the switch. With it, "let's go on" opens that desk. Without it, the repository keeps its own way.
+
+## Your key
+
+It never belongs in a repository, in this plugin or in a conversation. If it got out, cut it on weblapp's page and make a
+new one.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

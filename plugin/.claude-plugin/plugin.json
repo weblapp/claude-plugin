@@ -1,0 +1,9 @@
+{
+  "name": "weblapp",
+  "version": "0.1.0",
+  "description": "How a weblapp desk and a git repository go together. Needs the weblapp connector.",
+  "author": { "name": "weblapp" },
+  "repository": "https://github.com/weblapp/claude-plugin",
+  "license": "MIT",
+  "keywords": ["weblapp", "handoff", "desk", "git"]
+}
