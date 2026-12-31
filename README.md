@@ -15,8 +15,8 @@ when to turn to weblapp, and which way is right there; how each thing is done, w
 | When | What Claude then does |
 | --- | --- |
 | You wrap up on a branch that is not the desk's, as in a worktree | It writes what was done into the job, which stays open until the branch is merged, and leaves the desk on its own branch |
-| The repository has several desks, each with its branch | It goes on and wraps up at the desk of its own branch. On a branch that no desk has, it writes into a job at the desk that branch came from |
-| weblapp does not answer when you wrap up | It writes the handoff to a file, `.claude/.state/desk-handoff.<session>.md`, and tells you so. The next session that opens that desk brings it there and removes the file |
+| The repository has several desks, each with its branch | It goes on and wraps up at the desk of its own branch. On a branch that no desk has, it writes into a job at the desk whose branch is the nearest |
+| weblapp does not answer when you wrap up | It writes the handoff to a file, `.claude/.state/desk-handoff.<session>.md` in the main checkout, also from a worktree, and tells you so. The next session in this repository that opens that desk brings it there and removes the file |
 | You wrap up in a repository that keeps its open work its own way | It uses that way, and leaves weblapp out, unless you name it or a desk |
 | You say that a branch was merged | It sets the job of that branch to done. For the desk's own branch it asks where the desk goes on, or whether it closes |
 
@@ -25,10 +25,11 @@ there, since the folder is one of its own.
 
 ## What `mentor` does
 
-Before the first code of something new, and when the structure of data, sign-in, money or folders is about to be settled,
-Claude turns to weblapp's architecture mentor. Before the first file it asks a few questions and tells what would be costly to undo. It gives no
-verdict and stops nothing; say "skip it" and Claude goes on. At a small fix it stays silent. The mentor's text is not in
-this plugin: weblapp has it, so it gets better without an update here.
+Before the first code of something new, and when the structure of data, sign-in or money is about to be settled, Claude turns
+to weblapp's architecture mentor. Before the first file it asks a few questions and tells what would be costly to undo. When
+you say that a folder has grown, or ask where a file belongs, it looks at what the folder does before it answers. It gives no
+verdict and stops nothing; say "skip it" and Claude goes on. At a small fix it stays silent. The mentor's text is not in this
+plugin: weblapp has it, so it gets better without an update here.
 
 ## What is in it
 
