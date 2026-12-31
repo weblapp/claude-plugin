@@ -12,8 +12,8 @@ Its moment is before the first file: what is costly to undo, and the few questio
 their answer. After the code they come too late. It gives no verdict: the person decides, and "skip it" or "just build it" is
 an answer too, given now or before.
 
-Where it is only about a folder or the place of a file, nothing has to be asked first: look at it as the method says, and tell
-what you saw together with your answer.
+Where it is only about a folder or the place of a file, nothing has to be asked first. Read the method before you write the
+file, look at the folder as it says, and tell what you saw together with your answer.
 
 Where the tool is missing or does not answer, go on without it, and say before the code which choices in this work would be
 costly to undo.
