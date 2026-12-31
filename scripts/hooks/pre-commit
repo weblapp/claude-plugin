@@ -1,0 +1,12 @@
+#!/bin/sh
+# For whoever commits to this repository. It is not part of the plugin and reaches nobody who installs it.
+# This repository is public: a key that is pushed here is out, and deleting it later does not bring it back.
+# Turn it on once in each clone: git config core.hooksPath scripts/hooks
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed, so nothing was scanned for keys. Look at the change yourself (brew install gitleaks)." >&2
+  exit 0
+fi
+gitleaks git --staged --no-banner --redact && exit 0
+echo "The change above looks as if it holds a key. If it is a real one, take it out and replace it where it was made." >&2
+echo "If it is none, put gitleaks:allow on that line." >&2
+exit 1
