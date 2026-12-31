@@ -11,14 +11,20 @@ work here is kept another way, as far as you can know: do not look for a desk, a
 the person names weblapp or a desk.
 
 **Which desk is yours,** where the guide names several: the one on your branch. Where a desk shows another branch than the
-guide, the desk is right. If none is on your branch, take the one whose branch yours was started from (`git log --decorate`),
-or that has the job; else the main line's. Say which one you took.
+guide, the desk is right. If none is on your branch, take the one that has the job, or whose branch yours was started
+from. This lists the branches, the nearest to yours first, and the first of them that the guide names is that one:
+
+```
+git for-each-ref --format='%(ahead-behind:HEAD) %(refname:short)' refs/heads refs/remotes | sort -k2,2n -k1,1n | cut -d' ' -f3
+```
+
+Else the main line's. Say which one you took.
 
 ## Going on
 
-When you have opened a desk, and before any work, look for a handoff that waits in a file: `.claude/.state/desk-handoff*.md`,
-in a worktree also in that folder of the main checkout. It was written when weblapp did not answer, and begins with its desk
-and branch.
+When you have opened a desk, and before any work, look for a handoff that waits in a file: `.claude/.state/desk-handoff*.md`
+in the main checkout, the first folder that `git worktree list` names, and in your own folder where that is another. It was
+written when weblapp did not answer, and begins with its desk and branch.
 
 - **Your desk's:** read it to its last line, and first bring to the desk what it does not have yet: what waits as jobs, the
   rest by wrapping up as below, with the branch and commit that the file names. The person asked for that wrap-up when it was
@@ -33,7 +39,8 @@ gives it counts, and the main line where it gives none; a desk that the guide do
 
 **The desk's own branch,** or one where the person said that the desk goes on: `desk_wrap_up`, as its description says.
 
-**Another branch,** as in a worktree or on a branch for one job: the desk belongs to its own line, and other
+**Another branch,** as in a worktree or on a branch for one job, or no branch at all (`git branch --show-current` says
+nothing; then only the commit is named): the desk belongs to its own line, and other
 conversations start from it. `desk_wrap_up` moves a desk to the branch it is sent, so the next one would start in the
 wrong place. Write into the job instead:
 
@@ -47,7 +54,8 @@ That is the whole wrap-up there: the job takes the place of a handoff, so no `de
 question first, and no second desk.
 
 **weblapp does not answer,** or its tools are not here, and the guide names it or a desk was open: write what the desk would
-have got into `.claude/.state/desk-handoff.${CLAUDE_SESSION_ID}.md`. Begin with the desk, the branch, the commit and what is
+have got into `.claude/.state/desk-handoff.${CLAUDE_SESSION_ID}.md` in the main checkout, the first folder that `git worktree
+list` names: a file in a worktree goes when the worktree goes. Begin with the desk, the branch, the commit and what is
 not committed; then where the work stands, what was decided, and what waits. Do not commit it, and start no other list. Tell
 the person where it lies, and that the next session brings it to the desk. If it cannot be written there, put it into your
 answer.
