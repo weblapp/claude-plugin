@@ -4,7 +4,8 @@
 
 1. the **weblapp connector** in your Claude,
 2. a **personal key** for it, which you make on weblapp's own page,
-3. and an account there. **Sign-up is by invitation today.** Without one you can read this, but not use it yet.
+3. and an account there. **Sign-up is by invitation today,** and the page for keys is not open to the public yet.
+   Without an invitation you can read this, but not use it yet.
 
 weblapp keeps what you work on with Claude over many conversations: ventures, desks where a line of work goes on, jobs,
 decisions, notes and a library. The connector is enough for all of that. This plugin adds two short skills. They only say
@@ -25,11 +26,21 @@ there, since the folder is one of its own.
 
 ## What `mentor` does
 
-Before the first code of something new, and when the structure of data, sign-in or money is about to be settled, Claude turns
-to weblapp's architecture mentor. Before the first file it asks a few questions and tells what would be costly to undo. When
-you say that a folder has grown, or ask where a file belongs, it looks at what the folder does before it answers. It gives no
-verdict and stops nothing; say "skip it" and Claude goes on. At a small fix it stays silent. The mentor's text is not in this
-plugin: weblapp has it, so it gets better without an update here.
+weblapp keeps mentors: short methods, each for one moment before a choice that is costly to undo. This skill names three situations
+in which Claude looks there for one:
+
+| When | For example |
+| --- | --- |
+| Something new is made | "I have an idea, build me an app"; a page, a name, a logo; how data, sign-in or money is laid out; a folder that has grown, or where a file belongs |
+| You bind yourself | a price, an offer, an agreement, a company or its shares, an application for support, a talk with an investor |
+| Somebody saw data that was not theirs | a customer opened the page of another |
+
+Which mentors there are, weblapp says itself, and their texts are there and not in this plugin: they get better without an update here.
+Where none fits, Claude goes on without. A mentor looks first, asks a few questions at most, each with what Claude would choose, and tells what a
+choice leads to. It is written to give no verdict and to hold nobody up: say "skip it" and Claude is to go on. What it says of law or support
+carries the day it was read, and is no legal or investment advice. At a small fix or an everyday piece of writing it stays silent.
+
+Claude does not always look: a small model passes over a mentor more often than a large one. If you want one, say so.
 
 ## What is in it
 

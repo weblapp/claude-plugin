@@ -1,7 +1,7 @@
 {
   "name": "weblapp",
-  "version": "0.2.0",
-  "description": "When to turn to weblapp: its desks beside a git repository, and its mentor before something new is built. Needs the weblapp connector.",
+  "version": "0.3.0",
+  "description": "When to turn to weblapp: its desks beside a git repository, and its mentors before a choice that is costly to undo. Needs the weblapp connector.",
   "author": { "name": "weblapp" },
   "repository": "https://github.com/weblapp/claude-plugin",
   "license": "MIT",
