@@ -19,6 +19,7 @@ when to turn to weblapp, and which way is right there; how each thing is done, w
 | The repository has several desks, each with its branch | It goes on and wraps up at the desk of its own branch. On a branch that no desk has, it writes into a job at the desk whose branch is the nearest |
 | weblapp does not answer when you wrap up | It writes the handoff to a file, `.claude/.state/desk-handoff.<session>.md` in the main checkout, also from a worktree, and tells you so. The next session in this repository that opens that desk brings it there and removes the file |
 | You wrap up in a repository that keeps its open work its own way | It uses that way, and leaves weblapp out, unless you name it or a desk |
+| You leave a job, a note or a word at another desk | Where a session on this machine goes by the name of that desk, Claude tells it first, in two lines. Then it leaves the thing in weblapp all the same, and waits for no answer. A small model does not always look; then the thing is left, and nobody is told before |
 | You say that a branch was merged | It sets the job of that branch to done. For the desk's own branch it asks where the desk goes on, or whether it closes |
 
 The file is not meant for a commit: put `.claude/.state/` into your `.gitignore`. Claude Code may ask you before it writes
@@ -44,7 +45,8 @@ Claude does not always look: a small model passes over a mentor more often than 
 
 ## What is in it
 
-It has no hooks, no commands and no programs, and it holds no key. What Claude writes goes through your own connector.
+It has no hooks, no commands and no programs, and it holds no key. What Claude writes in weblapp goes through your
+own connector; what it tells another session, through Claude Code's own tools.
 
 ## Set it up
 
